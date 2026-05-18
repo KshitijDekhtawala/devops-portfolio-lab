@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: routewise
+    env: python
+    buildCommand: ""
+    startCommand: python app.py
+    envVars:
+      - key: PORT
+        value: 3000
+      - key: AMADEUS_API_KEY
+        sync: false
+      - key: AMADEUS_API_SECRET
+        sync: false
+      - key: AMADEUS_BASE_URL
+        value: https://test.api.amadeus.com

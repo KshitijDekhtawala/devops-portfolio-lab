@@ -1,0 +1,24 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: routewise
+  namespace: routewise
+  labels:
+    app.kubernetes.io/name: routewise
+    app.kubernetes.io/part-of: devops-portfolio-lab
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "30"
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: routewise.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: routewise
+                port:
+                  name: http
+

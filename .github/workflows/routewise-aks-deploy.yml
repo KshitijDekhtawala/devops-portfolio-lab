@@ -1,0 +1,56 @@
+name: routewise-aks-deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      image_tag:
+        description: Image tag to deploy, for example latest or sha-abc123
+        required: true
+        default: latest
+      hostname:
+        description: Public hostname for Routewise
+        required: true
+        default: routewise.example.com
+
+permissions:
+  contents: read
+  id-token: write
+
+env:
+  HELM_RELEASE: routewise
+  HELM_NAMESPACE: routewise
+  IMAGE_REPOSITORY: ghcr.io/kshitijdekhtawala/devops-portfolio-lab/routewise
+
+jobs:
+  deploy:
+    name: Deploy Routewise to AKS
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Log in to Azure
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Set AKS context
+        uses: azure/aks-set-context@v3
+        with:
+          resource-group: ${{ vars.AZURE_RESOURCE_GROUP }}
+          cluster-name: ${{ vars.AKS_CLUSTER_NAME }}
+
+      - name: Set up Helm
+        uses: azure/setup-helm@v4.3.0
+
+      - name: Deploy with Helm
+        run: |
+          helm upgrade --install "$HELM_RELEASE" charts/routewise \
+            --namespace "$HELM_NAMESPACE" \
+            --create-namespace \
+            --set image.repository="$IMAGE_REPOSITORY" \
+            --set image.tag="${{ inputs.image_tag }}" \
+            --set ingress.hosts[0].host="${{ inputs.hostname }}"

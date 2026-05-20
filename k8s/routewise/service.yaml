@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: routewise
+  namespace: routewise
+  labels:
+    app.kubernetes.io/name: routewise
+    app.kubernetes.io/part-of: devops-portfolio-lab
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: routewise
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+

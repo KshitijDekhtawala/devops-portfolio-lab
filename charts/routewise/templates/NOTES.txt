@@ -1,0 +1,18 @@
+Routewise has been installed.
+
+Namespace:
+  {{ .Release.Namespace }}
+
+Service:
+  {{ include "routewise.fullname" . }}:{{ .Values.service.port }}
+
+{{- if .Values.ingress.enabled }}
+Ingress host:
+{{- range .Values.ingress.hosts }}
+  http://{{ .host }}
+{{- end }}
+{{- else }}
+Ingress is disabled. Use port-forwarding:
+  kubectl port-forward -n {{ .Release.Namespace }} service/{{ include "routewise.fullname" . }} 3000:{{ .Values.service.port }}
+{{- end }}
+

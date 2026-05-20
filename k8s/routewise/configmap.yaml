@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: routewise-config
+  namespace: routewise
+  labels:
+    app.kubernetes.io/name: routewise
+    app.kubernetes.io/part-of: devops-portfolio-lab
+data:
+  PORT: "3000"
+  AMADEUS_BASE_URL: "https://test.api.amadeus.com"
+

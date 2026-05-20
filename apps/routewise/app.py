@@ -230,6 +230,16 @@ class RoutewiseHandler(SimpleHTTPRequestHandler):
 
     def do_GET(self):
         parsed = urlparse(self.path)
+        if parsed.path == "/api/health":
+            return json_response(
+                self,
+                {
+                    "status": "ok",
+                    "service": "routewise",
+                    "mode": "live" if AMADEUS_API_KEY and AMADEUS_API_SECRET else "demo",
+                },
+            )
+
         if parsed.path == "/api/airports":
             return json_response(self, AIRPORTS)
 

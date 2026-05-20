@@ -44,6 +44,72 @@ Routewise is a small web app for finding the **cheapest sensible** route between
 
 Without credentials, the app remains fully usable in demo mode.
 
+## Container
+
+Build the Routewise image from the repo root:
+
+```bash
+docker build -t routewise:lab1 apps/routewise
+```
+
+Run it locally:
+
+```bash
+docker run --rm -p 3000:3000 --name routewise-lab1 routewise:lab1
+```
+
+Open:
+
+```text
+http://localhost:3000
+```
+
+Health endpoint:
+
+```text
+http://localhost:3000/api/health
+```
+
+## Kubernetes
+
+Plain Kubernetes manifests live in:
+
+```text
+k8s/routewise
+```
+
+Apply them:
+
+```bash
+kubectl apply -k k8s/routewise
+```
+
+Port-forward the service:
+
+```bash
+kubectl port-forward -n routewise service/routewise 3000:80
+```
+
+## Helm
+
+The Helm chart lives in:
+
+```text
+charts/routewise
+```
+
+Install it:
+
+```bash
+helm upgrade --install routewise charts/routewise --namespace routewise --create-namespace
+```
+
+Render it without installing:
+
+```bash
+helm template routewise charts/routewise
+```
+
 ## Hosting
 
 You can host the full live version on any Python-friendly platform.

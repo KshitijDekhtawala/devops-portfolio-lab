@@ -1,3 +1,10 @@
 .env
 __pycache__/
 *.pyc
+.git/
+.gitignore
+Dockerfile
+README.md
+render.yaml
+routewise-server.ps1
+run-routewise.bat
